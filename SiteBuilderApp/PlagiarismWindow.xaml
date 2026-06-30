@@ -1,0 +1,85 @@
+<Window x:Class="SiteBuilderApp.PlagiarismWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Результаты проверки на плагиат" Height="500" Width="600"
+        WindowStartupLocation="CenterOwner" Background="#F0F2F5"
+        ShowInTaskbar="False">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,15">
+            <TextBlock Text="Проверка на схожесть работ" FontSize="20" FontWeight="Bold" Foreground="#1976D2"/>
+            <TextBlock x:Name="TaskTitleText" Text="Задание: ..." FontSize="12" Foreground="#666" Margin="0,5,0,0"/>
+
+            <GroupBox x:Name="SelectionGroupBox" Header="Выберите проекты для проверки" Margin="0,10,0,0" Padding="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="SelectionListBox" MaxHeight="100" BorderThickness="0" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsSelected}" Margin="0,2">
+                                    <TextBlock>
+                                        <Run Text="{Binding StudentName}" FontWeight="SemiBold"/>
+                                        <Run Text=" — " Foreground="#888"/>
+                                        <Run Text="{Binding AssignmentTitle}" FontSize="10" Foreground="#666"/>
+                                    </TextBlock>
+                                </CheckBox>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Button Grid.Row="1" Content="Начать проверку" Click="StartCheck_Click" 
+                            Background="#4CAF50" Foreground="White" BorderThickness="0" Padding="15,5" Margin="0,5,0,0" HorizontalAlignment="Right"/>
+                </Grid>
+            </GroupBox>
+        </StackPanel>
+
+        <ListBox x:Name="ResultsListBox" Grid.Row="1" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,10" BorderBrush="#DDD" BorderThickness="1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel>
+                                <TextBlock FontWeight="Bold" FontSize="14">
+                                    <Run Text="{Binding Student1Name}" Foreground="#333"/>
+                                    <Run Text=" ↔ " Foreground="#999"/>
+                                    <Run Text="{Binding Student2Name}" Foreground="#333"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding AssignmentTitle, StringFormat='Задание: \{0\}'}" FontSize="11" Foreground="#666" Margin="0,2,0,0"/>
+                                <ProgressBar Value="{Binding SimilarityPercentage}" Minimum="0" Maximum="100" Height="4" Margin="0,8,0,0" 
+                                             Foreground="{Binding SimilarityColor}"/>
+                                <Button Content="📄 Посмотреть лог сравнения" Click="ViewLog_Click" 
+                                        HorizontalAlignment="Left" Margin="0,10,0,0" Padding="8,2" FontSize="11"
+                                        Background="#F5F5F5" BorderBrush="#DDD"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                                <TextBlock Text="{Binding SimilarityPercentage, StringFormat={}{0:F1}%}" 
+                                           FontSize="18" FontWeight="Bold" Foreground="{Binding SimilarityColor}" HorizontalAlignment="Right"/>
+                                <TextBlock Text="схожести" FontSize="10" Foreground="#999" HorizontalAlignment="Right"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="📋 Полный лог проверки" Click="ViewGlobalLog_Click" 
+                    Padding="15,8" Background="Transparent" BorderBrush="#999" Margin="0,0,10,0"/>
+            <Button Content="Закрыть" Click="Close_Click" IsCancel="True"
+                    Padding="20,8" Background="#EEE" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

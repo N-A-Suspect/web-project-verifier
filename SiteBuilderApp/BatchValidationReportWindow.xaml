@@ -1,0 +1,58 @@
+<Window x:Class="SiteBuilderApp.BatchValidationReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мультипроверка проектов" Height="700" Width="1000"
+        WindowStartupLocation="CenterOwner" Background="#F0F2F5">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" BorderBrush="#DDD" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Background="#1976D2" Padding="15">
+                    <TextBlock Text="Список работ" Foreground="White" FontSize="16" FontWeight="Bold"/>
+                </Border>
+                <ListBox x:Name="ResultsListBox" BorderThickness="0" SelectionChanged="ResultsListBox_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="10" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding StudentName}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding TaskTitle}" FontSize="11" Foreground="#666"/>
+                                    <TextBlock Text="{Binding StatusText}" FontSize="10" FontWeight="Bold" Foreground="{Binding StatusColor}"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                <TextBlock x:Name="SelectedInfoText" Text="Выберите работу" FontSize="18" FontWeight="Bold"/>
+                <ProgressBar x:Name="TotalProgress" Height="4" Margin="0,5,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" Background="White" Padding="15">
+                <TextBlock x:Name="ReportText" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button x:Name="PlagiarismCheckBtn" Content="🔍 Проверить на плагиат" Click="PlagiarismCheck_Click" Visibility="Collapsed"
+                        Padding="15,8" Background="#1976D2" Foreground="White" BorderThickness="0" Margin="0,0,10,0"/>
+                <Button x:Name="ViewFullReportBtn" Content="Полноценный отчёт" Click="ViewFullReport_Click" Visibility="Collapsed"
+                        Padding="20,8" Background="#4CAF50" Foreground="White" BorderThickness="0" Margin="0,0,10,0"/>
+                <Button Content="Закрыть" Click="Close_Click" Padding="20,8" Background="#EEE" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

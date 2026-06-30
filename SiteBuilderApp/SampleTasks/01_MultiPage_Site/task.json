@@ -1,0 +1,15 @@
+{
+  "Title": "Многостраничный сайт (навигация)",
+  "Description": "Создайте 5 связанных страниц с общим меню и стилями.\n\nСтраницы: index.php, about.php, services.php, portfolio.php, contacts.php\n\nНа каждой странице должны быть: шапка с логотипом, навигация, основной блок main, подвал footer.\n\nПроверка обходит все внутренние ссылки сайта.",
+  "TimeLimit": "2 часа",
+  "Complexity": "Средняя",
+  "DomCheckEnabled": true,
+  "DomCheckStrict": true,
+  "CssCheckEnabled": true,
+  "CssCheckVisual": false,
+  "JsCheckEnabled": false,
+  "PhpCheckEnabled": true,
+  "PhpCheckSyntax": true,
+  "PhpAutoCompareEnabled": true,
+  "PhpStrictComparison": true
+}

@@ -1,0 +1,87 @@
+<Window x:Class="SiteBuilderApp.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Настройки" Height="450" Width="520" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.Row="0">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="Путь к курсам:" Margin="0,0,0,5" FontWeight="SemiBold"/>
+                <DockPanel Margin="0,0,0,12">
+                    <Button Content="Обзор..." Click="BrowseCourses_Click" DockPanel.Dock="Right" Padding="10,2" Margin="5,0,0,0"/>
+                    <TextBox x:Name="CoursesPathBox" VerticalContentAlignment="Center" Height="26"/>
+                </DockPanel>
+
+                <TextBlock Text="Папка синхронизации организации (группы, студенты, преподаватели):" Margin="0,0,0,5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <DockPanel Margin="0,0,0,12">
+                    <Button Content="Обзор..." Click="BrowseOrganization_Click" DockPanel.Dock="Right" Padding="10,2" Margin="5,0,0,0"/>
+                    <TextBox x:Name="OrganizationPathBox" VerticalContentAlignment="Center" Height="26"/>
+                </DockPanel>
+
+                <TextBlock Text="Папка ответов студентов (архив сданных работ):" Margin="0,0,0,5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <DockPanel Margin="0,0,0,12">
+                    <Button Content="Обзор..." Click="BrowseSubmissions_Click" DockPanel.Dock="Right" Padding="10,2" Margin="5,0,0,0"/>
+                    <TextBox x:Name="SubmissionsPathBox" VerticalContentAlignment="Center" Height="26"/>
+                </DockPanel>
+
+                <GroupBox Header="Настройки MariaDB (для PHP проектов)" Margin="0,0,0,12" Padding="10">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Порт MariaDB:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBox x:Name="MySqlPortBox" Grid.Column="1" Height="24" Text="3306"/>
+                        </Grid>
+                        <TextBlock Text="Если порт занят (например, XAMPP), вы можете сменить его здесь." 
+                                   Foreground="Gray" FontSize="11" Margin="0,5,0,0" FontStyle="Italic"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Настройки PostgreSQL (База данных приложения)" Margin="0,0,0,12" Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Хост:" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <TextBox x:Name="PgHostBox" Grid.Column="1" Margin="0,0,10,5" Height="24"/>
+                        
+                        <TextBlock Text="Порт:" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <TextBox x:Name="PgPortBox" Grid.Column="3" Margin="0,0,0,5" Text="5432" Height="24"/>
+
+                        <TextBlock Text="База:" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,5,5"/>
+                        <TextBox x:Name="PgDbBox" Grid.Row="1" Grid.Column="1" Margin="0,0,10,5" Height="24"/>
+
+                        <TextBlock Text="Логин:" Grid.Row="2" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="PgUserBox" Grid.Row="2" Grid.Column="1" Margin="0,0,10,0" Height="24"/>
+
+                        <TextBlock Text="Пароль:" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <PasswordBox x:Name="PgPassBox" Grid.Row="2" Grid.Column="3" Height="24"/>
+                    </Grid>
+                </GroupBox>
+
+                <TextBlock Text="Gemini API Key (для генерации проверок и AI-помощи):" Margin="0,0,0,5" FontWeight="SemiBold"/>
+                <TextBox x:Name="GeminiApiKeyBox" VerticalContentAlignment="Center" Margin="0,0,0,12" Height="26"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Сохранить" Click="Save_Click" Width="100" Padding="5" Margin="0,0,10,0" IsDefault="True" Background="#E3F2FD" BorderThickness="0"/>
+            <Button Content="Отмена" Click="Cancel_Click" Width="100" Padding="5" Background="#F5F5F5" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

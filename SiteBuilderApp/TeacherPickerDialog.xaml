@@ -1,0 +1,20 @@
+<Window x:Class="SiteBuilderApp.TeacherPickerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор преподавателя" Height="180" Width="360"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Для кого создаётся курс?" Margin="0,0,0,10"/>
+        <ComboBox x:Name="TeacherCombo" Grid.Row="1" DisplayMemberPath="FullName" MinHeight="28"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="OK" Click="Ok_Click" Width="80" Margin="0,0,10,0" IsDefault="True"/>
+            <Button Content="Отмена" IsCancel="True" Width="80"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,14 @@
+{
+  "Title": "Динамический дашборд (JavaScript)",
+  "Description": "Одностраничный дашборд: данные загружаются и меняются через JavaScript.\n\nДолжны работать:\n- кнопки фильтра категорий (Все / Электроника / Книги)\n- кнопка «+1 к счётчику»\n- клик по строке таблицы меняет блок #detail-text\n\nНе меняйте id элементов: filter-all, filter-tech, filter-books, btn-inc, product-table, detail-text, stat-total.",
+  "TimeLimit": "1.5 часа",
+  "Complexity": "Средняя",
+  "DomCheckEnabled": true,
+  "DomCheckStrict": false,
+  "CssCheckEnabled": true,
+  "JsCheckEnabled": true,
+  "JsAutoCompareEnabled": true,
+  "PhpCheckEnabled": true,
+  "PhpCheckSyntax": true,
+  "PhpAutoCompareEnabled": false
+}

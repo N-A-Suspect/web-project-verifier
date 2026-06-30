@@ -1,0 +1,100 @@
+<Window x:Class="SiteBuilderApp.StudentSubmissionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="История моих сдач" Height="600" Width="600"
+        WindowStartupLocation="CenterOwner" Background="#F0F2F5">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="История ваших ответов" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <ListBox x:Name="HistoryListBox" Grid.Row="1" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Foreground="#1976D2" Margin="5,15,0,5"/>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </ListBox.GroupStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="White" CornerRadius="8" Padding="15" Margin="0,5,0,10" BorderBrush="#DDD" BorderThickness="1">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="{Binding TaskTitle}" FontWeight="Bold" FontSize="15" Foreground="#333"/>
+                                <Border HorizontalAlignment="Right" Background="{Binding StatusColor}" CornerRadius="4" Padding="6,2">
+                                    <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="10" FontWeight="Bold"/>
+                                </Border>
+                            </Grid>
+                            
+                            <TextBlock Text="{Binding SubmittedAtStr}" Foreground="#999" FontSize="11" Margin="0,5,0,10"/>
+
+                            <ItemsControl ItemsSource="{Binding History}" Margin="0,0,0,10">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding BackgroundBrush}" CornerRadius="6" Padding="12" Margin="0,2,0,8" BorderThickness="1" BorderBrush="#EEE">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <TextBlock Text="{Binding AuthorName}" FontWeight="Bold" FontSize="12" Foreground="#1976D2"/>
+                                                    <TextBlock Text="{Binding TimestampStr}" HorizontalAlignment="Right" FontSize="10" Foreground="#999"/>
+                                                </Grid>
+                                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="13" Margin="0,6,0,6"/>
+                                                
+                                                <StackPanel Orientation="Horizontal">
+                                                    <!-- Attachments -->
+                                                    <ItemsControl ItemsSource="{Binding Attachments}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel Orientation="Horizontal"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Button Click="DownloadAttachment_Click" Padding="6,3" Margin="0,0,8,4" Background="#F8F9FA" BorderBrush="#DDD" Cursor="Hand">
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <TextBlock Text="📎 "/>
+                                                                        <TextBlock Text="{Binding FileName}" TextDecorations="Underline" FontSize="11"/>
+                                                                    </StackPanel>
+                                                                </Button>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+
+                                                    <!-- Report -->
+                                                    <Button Visibility="{Binding ReportVisibility}" Click="ViewReport_Click" Content="📊 Отчёт о проверке" 
+                                                            Padding="8,3" Background="#E8F5E9" Foreground="#2E7D32" BorderBrush="#C8E6C9" Cursor="Hand" FontSize="11" Margin="0,0,0,4"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+                                <Button Content="✉️ Ответить / Пересдать" Click="Reply_Click" 
+                                        Background="#E3F2FD" Foreground="#1565C0" Padding="15,7" BorderThickness="0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Grid.Row="2" Content="Закрыть" IsCancel="True" Click="Close_Click" Margin="0,15,0,0" Padding="25,10" Background="#EEE" BorderThickness="0" HorizontalAlignment="Right"/>
+    </Grid>
+</Window>

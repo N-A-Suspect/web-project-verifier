@@ -1,0 +1,14 @@
+{
+  "Title": "Каталог товаров (PHP + MariaDB)",
+  "Description": "Двухстраничный магазин с подключением к MariaDB из приложения.\n\n1. Импортируйте SampleTasks/database/sitebuilder_test.sql через Adminer.\n2. index.php — главная со ссылкой на каталог.\n3. catalog.php — список товаров из таблицы products (JOIN categories).\n\nПодключение: 127.0.0.1:3306, user root, пароль пустой, БД sitebuilder_test.\n\nПеред проверкой запустите MariaDB в IDE (кнопка «База данных»).",
+  "TimeLimit": "2 часа",
+  "Complexity": "Сложная",
+  "DomCheckEnabled": true,
+  "DomCheckStrict": false,
+  "CssCheckEnabled": true,
+  "JsCheckEnabled": false,
+  "PhpCheckEnabled": true,
+  "PhpCheckSyntax": true,
+  "PhpAutoCompareEnabled": true,
+  "PhpStrictComparison": true
+}
